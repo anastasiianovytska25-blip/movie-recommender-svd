@@ -5,7 +5,7 @@ import pandas as pd
 from task2_part1 import load_data, svd_ratings
 
 
-def predict(ratings_matrix, k, fill=2.5):
+def predict(ratings_matrix, k, fill="mean"):
     U, sigma, Vt, means = svd_ratings(ratings_matrix, k, fill)
     all_user_predicted_ratings = U @ np.diag(sigma) @ Vt + means
     return pd.DataFrame(all_user_predicted_ratings, index=ratings_matrix.index, columns=ratings_matrix.columns)
